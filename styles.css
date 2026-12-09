@@ -95,6 +95,7 @@
   --container-pad: clamp(1rem, 4vw, 2rem);
   --section-pad-y: clamp(3.5rem, 7vw, 6rem);
   --header-height: 80px;
+  --section-logo-width: 134px;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -1050,20 +1051,23 @@ section[id] {
 
 /* Marcas e pilhas de mídia em Pág. 2, Pág. 3 e demais seções */
 .section-brand-logo {
-  width: auto;
-  height: clamp(89px, 9.6vw, 120px);
+  width: var(--section-logo-width);
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
   filter: drop-shadow(0 10px 22px rgba(20, 28, 58, 0.2));
 }
 
 .section-brand-logo--history {
-  height: clamp(98px, 10.8vw, 134px);
+  width: var(--section-logo-width);
+  height: auto;
 }
 
 .section-brand-mark {
   display: block;
-  width: auto;
-  height: 70px;
+  width: var(--section-logo-width);
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
   margin-bottom: var(--space-3);
   filter: drop-shadow(0 6px 16px rgba(20, 28, 58, 0.18));
@@ -1584,7 +1588,8 @@ section[id] {
 }
 
 .festival-poster__logo {
-  width: 134px;
+  width: var(--section-logo-width);
+  max-width: 100%;
   height: auto;
   object-fit: contain;
   filter:
@@ -2015,8 +2020,9 @@ section[id] {
   grid-area: logo;
   justify-self: end;
   align-self: center;
-  width: auto;
-  height: clamp(68px, 18vw, 88px);
+  width: var(--section-logo-width);
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
   flex-shrink: 0;
   filter:
@@ -2159,8 +2165,9 @@ section[id] {
 }
 
 .site-footer__logo-img {
-  height: 134px;
-  width: auto;
+  width: var(--section-logo-width);
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
   filter:
     drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55))
@@ -2510,6 +2517,13 @@ section[id] {
 /* ============================================================================
    BREAKPOINTS RESPONSIVOS (MOBILE-FIRST -> TABLET -> DESKTOP)
 ============================================================================ */
+@media (max-width: 359px) {
+  .important-notice {
+    padding: 1.25rem;
+    gap: var(--space-4) var(--space-3);
+  }
+}
+
 @media (max-width: 399px) {
   .brand__logo {
     height: 48px;
@@ -2588,6 +2602,10 @@ section[id] {
     max-width: 440px;
     margin-inline: auto;
   }
+
+  .section-brand-mark {
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 640px) {
@@ -2610,6 +2628,10 @@ section[id] {
 }
 
 @media (min-width: 768px) {
+  :root {
+    --section-logo-width: 164px;
+  }
+
   .festival-poster__masthead {
     display: grid;
     grid-template-columns: minmax(108px, 168px) minmax(0, 1fr) minmax(108px, 168px);
@@ -2619,8 +2641,8 @@ section[id] {
   }
 
   .festival-poster__logo {
-    width: 100%;
-    max-width: 164px;
+    width: var(--section-logo-width);
+    max-width: var(--section-logo-width);
     justify-self: center;
   }
 
@@ -2737,7 +2759,6 @@ section[id] {
 
   .important-notice__logo {
     align-self: start;
-    height: 92px;
   }
 }
 
