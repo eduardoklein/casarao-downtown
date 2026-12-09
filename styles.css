@@ -422,6 +422,35 @@ section[id] {
   }
 }
 
+.hero__cta,
+.cta-band .btn--primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__cta::after,
+.cta-band .btn--primary::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 42%;
+  height: 140%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+  animation: cta-sheen 5.5s var(--ease-out) infinite;
+}
+
+@keyframes cta-sheen {
+  0%, 62% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+  }
+}
+
 .btn--sm {
   min-height: 40px;
   padding: 0.5rem 1.05rem;
@@ -749,9 +778,29 @@ section[id] {
 
 .hero__ambient {
   position: absolute;
-  inset: 0;
+  inset: -4%;
   background: var(--hero-ambient-bg);
   pointer-events: none;
+  will-change: transform;
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+.hero__confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero__carnaval-decor {
@@ -761,6 +810,75 @@ section[id] {
   height: 100%;
   pointer-events: none;
   z-index: 1;
+}
+
+.serpentina {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.serpentina--1 {
+  animation: serpentina-sway 8.5s ease-in-out infinite alternate;
+}
+
+.serpentina--2 {
+  animation: serpentina-sway-alt 9.8s ease-in-out infinite alternate;
+}
+
+.serpentina--3 {
+  animation: serpentina-sway 10.6s ease-in-out infinite alternate-reverse;
+}
+
+.serpentina--4 {
+  animation: serpentina-sway-alt 11s ease-in-out infinite alternate-reverse;
+}
+
+.confetti-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.confetti-shape--1 { animation: confetti-bob 5.4s ease-in-out infinite alternate; }
+.confetti-shape--2 { animation: confetti-bob 6.8s ease-in-out infinite alternate-reverse; }
+.confetti-shape--3 { animation: confetti-bob-tilt 7.4s ease-in-out infinite alternate; }
+.confetti-shape--4 { animation: confetti-bob-tilt 6.2s ease-in-out infinite alternate-reverse; }
+
+@keyframes serpentina-sway {
+  0% {
+    transform: translate3d(-10px, -6px, 0) rotate(-1.6deg);
+  }
+  100% {
+    transform: translate3d(10px, 8px, 0) rotate(1.6deg);
+  }
+}
+
+@keyframes serpentina-sway-alt {
+  0% {
+    transform: translate3d(10px, -8px, 0) rotate(1.5deg);
+  }
+  100% {
+    transform: translate3d(-10px, 7px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes confetti-bob {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(-10deg);
+  }
+  100% {
+    transform: translate3d(0, 9px, 0) rotate(12deg);
+  }
+}
+
+@keyframes confetti-bob-tilt {
+  0% {
+    transform: translate3d(-4px, -10px, 0) rotate(-16deg);
+  }
+  100% {
+    transform: translate3d(5px, 10px, 0) rotate(18deg);
+  }
 }
 
 .hero__grid {
@@ -800,12 +918,20 @@ section[id] {
   border: 2px solid rgba(255, 212, 38, 0.65);
   background: var(--color-bg-card);
   box-shadow: 0 22px 48px rgba(8, 10, 40, 0.48);
+  transition: transform var(--transition-ui), border-color var(--transition-fast);
 }
 
 .hero__frame--campaign {
   aspect-ratio: 1122 / 1402;
   max-width: clamp(245px, 25.5vw, 345px);
   margin-inline: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__frame--campaign:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-gold-light);
+  }
 }
 
 .hero__frame img {
@@ -940,6 +1066,13 @@ section[id] {
 
 .pub-photo-card img {
   object-position: center;
+  transition: transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pub-photo-card:hover img {
+    transform: scale(1.03);
+  }
 }
 
 .hero .estandarte-divider {
@@ -1513,6 +1646,21 @@ section[id] {
   display: none;
 }
 
+.lineup-day.is-filtering-in {
+  animation: card-pop 240ms var(--ease-out) both;
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .lineup-day::before {
   content: '';
   position: absolute;
@@ -1859,12 +2007,63 @@ section[id] {
    CHAMADA FINAL E RODAPÉ
 ============================================================================ */
 .cta-band {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   background: var(--cta-bg);
   color: var(--hero-text);
 }
 
+.cta-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.cta-confetti__piece {
+  position: absolute;
+  top: -18px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cta-confetti-fall 9s linear infinite;
+}
+
+.cta-confetti__piece:nth-child(1) { left: 7%; background: var(--color-frevo-yellow); animation-duration: 7.4s; animation-delay: 0s; }
+.cta-confetti__piece:nth-child(2) { left: 16%; background: var(--color-frevo-red); width: 10px; height: 10px; border-radius: 50%; animation-duration: 9.2s; animation-delay: -2.4s; }
+.cta-confetti__piece:nth-child(3) { left: 26%; background: var(--color-frevo-green); animation-duration: 8.1s; animation-delay: -5.1s; }
+.cta-confetti__piece:nth-child(4) { left: 37%; background: var(--color-frevo-blue); width: 8px; height: 12px; animation-duration: 10.4s; animation-delay: -1.3s; }
+.cta-confetti__piece:nth-child(5) { left: 49%; background: #ff7a00; width: 9px; height: 9px; border-radius: 50%; animation-duration: 8.6s; animation-delay: -4.2s; }
+.cta-confetti__piece:nth-child(6) { left: 61%; background: var(--color-frevo-yellow); animation-duration: 11.2s; animation-delay: -6.7s; }
+.cta-confetti__piece:nth-child(7) { left: 72%; background: var(--color-frevo-red); animation-duration: 7.8s; animation-delay: -3.1s; }
+.cta-confetti__piece:nth-child(8) { left: 81%; background: var(--color-frevo-green); width: 10px; height: 10px; border-radius: 50%; animation-duration: 9.6s; animation-delay: -7.5s; }
+.cta-confetti__piece:nth-child(9) { left: 89%; background: var(--color-frevo-blue); animation-duration: 8.8s; animation-delay: -1.9s; }
+.cta-confetti__piece:nth-child(10) { left: 94%; background: #ff7a00; animation-duration: 10.8s; animation-delay: -5.8s; }
+
+@keyframes cta-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg) rotateX(0deg);
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 440px, 0) rotate(320deg) rotateX(240deg);
+  }
+}
+
 .cta-band__inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2168,9 +2367,61 @@ section[id] {
 .js-ready .amenities-grid.is-visible .amenity-card:nth-child(8) { transition-delay: 280ms; }
 .js-ready .amenities-grid.is-visible .amenity-card:nth-child(9) { transition-delay: 320ms; }
 
+.js-ready .festival-poster .lineup-day {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+
+.js-ready .festival-poster.is-visible .lineup-day {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .festival-poster.is-visible .lineup-day:nth-child(2) { transition-delay: 60ms; }
+.js-ready .festival-poster.is-visible .lineup-day:nth-child(3) { transition-delay: 120ms; }
+.js-ready .festival-poster.is-visible .lineup-day:nth-child(4) { transition-delay: 180ms; }
+
+.js-ready .bar-menu-card .bar-menu-list__item {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+}
+
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(2) { transition-delay: 25ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(3) { transition-delay: 50ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(4) { transition-delay: 75ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(5) { transition-delay: 100ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(6) { transition-delay: 125ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(7) { transition-delay: 150ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(8) { transition-delay: 175ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(9) { transition-delay: 200ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(10) { transition-delay: 225ms; }
+.js-ready .bar-menu-card.is-visible .bar-menu-list__item:nth-child(11) { transition-delay: 250ms; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero__confetti,
+  .cta-confetti {
+    display: none;
+  }
+
+  .hero__ambient,
+  .serpentina,
+  .confetti-shape,
+  .hero__cta::after,
+  .cta-band .btn--primary::after,
+  .cta-confetti__piece,
+  .lineup-day.is-filtering-in {
+    animation: none !important;
   }
 
   .age-modal__dialog,
@@ -2186,7 +2437,9 @@ section[id] {
   }
 
   .js-ready [data-reveal],
-  .js-ready .amenities-grid .amenity-card {
+  .js-ready .amenities-grid .amenity-card,
+  .js-ready .festival-poster .lineup-day,
+  .js-ready .bar-menu-card .bar-menu-list__item {
     opacity: 1;
     transform: none;
     transition: opacity 180ms ease;
@@ -2194,6 +2447,8 @@ section[id] {
   }
 
   .btn,
+  .hero__frame,
+  .pub-photo-card img,
   .gallery-btn,
   .gallery-card-btn,
   .gallery-card-btn img,

@@ -149,17 +149,18 @@
     ======================================================================== -->
     <section class="hero" id="topo">
       <div class="hero__ambient" aria-hidden="true"></div>
+      <canvas class="hero__confetti" id="hero-confetti" aria-hidden="true"></canvas>
       <svg class="hero__carnaval-decor" viewBox="0 0 1440 820" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M-40 120 C 120 40, 260 190, 420 95 S 720 15, 860 110" stroke="#FFD000" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45" />
-        <path d="M980 -20 C 1100 130, 1260 65, 1480 185" stroke="#FF2E54" stroke-width="6" stroke-linecap="round" stroke-opacity="0.42" />
-        <path d="M-30 690 C 140 610, 240 760, 430 675" stroke="#00D084" stroke-width="5" stroke-linecap="round" stroke-opacity="0.4" />
-        <path d="M1080 735 C 1220 640, 1340 770, 1480 680" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.4" />
-        <circle cx="92" cy="210" r="6" fill="#FFD000" fill-opacity="0.65" />
-        <circle cx="520" cy="70" r="5" fill="#00D084" fill-opacity="0.65" />
-        <rect x="640" y="640" width="12" height="12" rx="2" transform="rotate(28 640 640)" fill="#FF2E54" fill-opacity="0.55" />
-        <rect x="1320" y="290" width="11" height="11" rx="2" transform="rotate(-18 1320 290)" fill="#FFD000" fill-opacity="0.6" />
-        <polygon points="1240,95 1250,115 1230,115" fill="#38BDF8" fill-opacity="0.6" />
-        <polygon points="210,720 222,740 200,740" fill="#FF7A00" fill-opacity="0.6" />
+        <path class="serpentina serpentina--1" d="M-40 120 C 120 40, 260 190, 420 95 S 720 15, 860 110" stroke="#FFD000" stroke-width="5" stroke-linecap="round" stroke-opacity="0.48" />
+        <path class="serpentina serpentina--2" d="M980 -20 C 1100 130, 1260 65, 1480 185" stroke="#FF2E54" stroke-width="6" stroke-linecap="round" stroke-opacity="0.45" />
+        <path class="serpentina serpentina--3" d="M-30 690 C 140 610, 240 760, 430 675" stroke="#00D084" stroke-width="5" stroke-linecap="round" stroke-opacity="0.42" />
+        <path class="serpentina serpentina--4" d="M1080 735 C 1220 640, 1340 770, 1480 680" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.42" />
+        <circle class="confetti-shape confetti-shape--1" cx="92" cy="210" r="6" fill="#FFD000" fill-opacity="0.7" />
+        <circle class="confetti-shape confetti-shape--2" cx="520" cy="70" r="5" fill="#00D084" fill-opacity="0.7" />
+        <rect class="confetti-shape confetti-shape--3" x="640" y="640" width="12" height="12" rx="2" transform="rotate(28 640 640)" fill="#FF2E54" fill-opacity="0.6" />
+        <rect class="confetti-shape confetti-shape--4" x="1320" y="290" width="11" height="11" rx="2" transform="rotate(-18 1320 290)" fill="#FFD000" fill-opacity="0.65" />
+        <polygon class="confetti-shape confetti-shape--2" points="1240,95 1250,115 1230,115" fill="#38BDF8" fill-opacity="0.65" />
+        <polygon class="confetti-shape confetti-shape--3" points="210,720 222,740 200,740" fill="#FF7A00" fill-opacity="0.65" />
       </svg>
 
       <div class="container">
@@ -230,7 +231,7 @@
           <div class="split-grid__content" data-reveal>
             <div class="milestone-lockup" aria-label="30 anos desde 1997">
               <div class="milestone-lockup__item">
-                <span class="milestone-lockup__number">30 ANOS</span>
+                <span class="milestone-lockup__number" data-count-target="30" data-count-suffix=" ANOS">30 ANOS</span>
                 <span class="milestone-lockup__label">de música e entretenimento</span>
               </div>
               <div class="milestone-lockup__divider" aria-hidden="true"></div>
@@ -363,10 +364,10 @@
       <div class="container">
         <div class="festival-poster" data-reveal>
           <svg class="festival-poster__decor" viewBox="0 0 1100 620" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-20 75 C 85 15, 165 110, 265 45" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" stroke-opacity="0.48" />
-            <path d="M840 35 C 940 105, 1020 20, 1120 85" stroke="#A855F7" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45" />
-            <circle cx="95" cy="145" r="5" fill="#FFD000" fill-opacity="0.6" />
-            <circle cx="1010" cy="140" r="5" fill="#00D084" fill-opacity="0.6" />
+            <path class="serpentina serpentina--1" d="M-20 75 C 85 15, 165 110, 265 45" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" stroke-opacity="0.48" />
+            <path class="serpentina serpentina--2" d="M840 35 C 940 105, 1020 20, 1120 85" stroke="#A855F7" stroke-width="5" stroke-linecap="round" stroke-opacity="0.45" />
+            <circle class="confetti-shape confetti-shape--1" cx="95" cy="145" r="5" fill="#FFD000" fill-opacity="0.65" />
+            <circle class="confetti-shape confetti-shape--2" cx="1010" cy="140" r="5" fill="#00D084" fill-opacity="0.65" />
           </svg>
           <header class="festival-poster__header">
             <div class="festival-poster__masthead">
@@ -692,7 +693,7 @@
               decoding="async"
             >
             <div class="distance-card">
-              <span class="distance-card__value">200 metros</span>
+              <span class="distance-card__value" data-count-target="200" data-count-suffix=" metros">200 metros</span>
               <span class="distance-card__caption">do início das ruas do Bonfim e Prudente de Morais</span>
             </div>
 
@@ -965,6 +966,18 @@
          8. BLOCO FINAL DE INGRESSOS + RODAPÉ
     ======================================================================== -->
     <section class="section section--deep cta-band" id="ingressos">
+      <div class="cta-confetti" aria-hidden="true">
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+        <span class="cta-confetti__piece"></span>
+      </div>
       <div class="container cta-band__inner" data-reveal>
         <img
           src="assets/logo-casarao-downtown.png"

@@ -337,7 +337,13 @@ document.documentElement.classList.add('js-ready');
         });
         lineupDays.forEach((dayCard) => {
           const dayKey = dayCard.getAttribute('data-day');
-          dayCard.hidden = chosenDay !== 'all' && dayKey !== chosenDay;
+          const shouldHide = chosenDay !== 'all' && dayKey !== chosenDay;
+          dayCard.hidden = shouldHide;
+          dayCard.classList.remove('is-filtering-in');
+          if (!shouldHide && !prefersReducedMotion) {
+            void dayCard.offsetWidth;
+            dayCard.classList.add('is-filtering-in');
+          }
         });
         lineupGrid.classList.toggle('is-filtered', chosenDay !== 'all');
       });
@@ -407,4 +413,209 @@ document.documentElement.classList.add('js-ready');
       }
     });
   });
+
+  /* --------------------------------------------------------------------------
+     9. CONTAGEM ANIMADA PARA NÚMEROS DE DESTAQUE (30 ANOS / 200 METROS)
+  -------------------------------------------------------------------------- */
+  const countNodes = Array.from(document.querySelectorAll('[data-count-target]'));
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && countNodes.length > 0) {
+    const animateCount = (el) => {
+      const target = Number(el.getAttribute('data-count-target'));
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      if (!Number.isFinite(target) || target <= 0) return;
+
+      const duration = 750;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = `${target}${suffix}`;
+        }
+      };
+
+      window.requestAnimationFrame(step);
+    };
+
+    const countObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          animateCount(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    countNodes.forEach((node) => countObserver.observe(node));
+  }
+
+  /* --------------------------------------------------------------------------
+     10. CONFETES VOANDO NO FUNDO DA CAPA (CANVAS LEVE COM PAUSA AUTOMÁTICA)
+  -------------------------------------------------------------------------- */
+  const heroSection = document.getElementById('topo');
+  const heroCanvas = document.getElementById('hero-confetti');
+
+  if (!prefersReducedMotion && heroSection && heroCanvas) {
+    const ctx = heroCanvas.getContext('2d');
+    if (ctx) {
+      const COLORS = ['#FFD000', '#FF244C', '#00D084', '#38BDF8', '#FF8A00', '#FDE047'];
+      const SHAPES = ['rect', 'circle', 'diamond'];
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let rafId = null;
+      let heroVisible = true;
+      let lastFrameTime = 0;
+      let resizeTimer = null;
+
+      const createParticle = (startRandomY) => {
+        const size = 5 + Math.random() * 5.5;
+        return {
+          x: Math.random() * Math.max(width, 320),
+          y: startRandomY ? Math.random() * Math.max(height, 480) : -16 - Math.random() * 60,
+          size,
+          vy: 24 + Math.random() * 34,
+          vx: -10 + Math.random() * 20,
+          swayAmp: 12 + Math.random() * 18,
+          swaySpeed: 0.9 + Math.random() * 1.1,
+          swayPhase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (-1.4 + Math.random() * 2.8),
+          tiltPhase: Math.random() * Math.PI * 2,
+          tiltSpeed: 2.2 + Math.random() * 2.4,
+          alpha: 0.38 + Math.random() * 0.4,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          shape: SHAPES[Math.floor(Math.random() * SHAPES.length)]
+        };
+      };
+
+      const syncCanvasSize = () => {
+        const rect = heroSection.getBoundingClientRect();
+        width = Math.max(1, Math.round(rect.width));
+        height = Math.max(1, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroCanvas.width = Math.round(width * dpr);
+        heroCanvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = window.innerWidth >= 640 ? 38 : 22;
+        if (particles.length !== targetCount) {
+          particles = Array.from({ length: targetCount }, () => createParticle(true));
+        }
+      };
+
+      const drawFrame = (now) => {
+        if (!heroVisible || document.hidden) {
+          rafId = null;
+          return;
+        }
+        const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+        lastFrameTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.y += p.vy * dt;
+          p.swayPhase += p.swaySpeed * dt;
+          p.x += (p.vx + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+          p.rot += p.rotSpeed * dt;
+          p.tiltPhase += p.tiltSpeed * dt;
+
+          if (p.y > height + 24) {
+            particles[i] = createParticle(false);
+            continue;
+          }
+          if (p.x < -20) p.x = width + 16;
+          if (p.x > width + 20) p.x = -16;
+
+          const spinY = Math.cos(p.tiltPhase);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, Math.abs(spinY) < 0.2 ? 0.2 : spinY);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'diamond') {
+            const half = p.size * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(0, -half);
+            ctx.lineTo(half, 0);
+            ctx.lineTo(0, half);
+            ctx.lineTo(-half, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size * 0.55, -p.size * 0.32, p.size * 1.1, p.size * 0.64);
+          }
+
+          ctx.restore();
+        }
+
+        rafId = window.requestAnimationFrame(drawFrame);
+      };
+
+      const startLoop = () => {
+        if (rafId === null && heroVisible && !document.hidden) {
+          lastFrameTime = 0;
+          rafId = window.requestAnimationFrame(drawFrame);
+        }
+      };
+
+      const stopLoop = () => {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      syncCanvasSize();
+      startLoop();
+
+      if ('ResizeObserver' in window) {
+        const heroResizeObserver = new ResizeObserver(() => {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(syncCanvasSize, 120);
+        });
+        heroResizeObserver.observe(heroSection);
+      } else {
+        window.addEventListener('resize', () => {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(syncCanvasSize, 120);
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const heroVisibilityObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              heroVisible = entry.isIntersecting;
+              if (heroVisible) startLoop();
+              else stopLoop();
+            });
+          },
+          { threshold: 0.05 }
+        );
+        heroVisibilityObserver.observe(heroSection);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+      });
+    }
+  }
 })();
