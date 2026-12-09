@@ -94,7 +94,7 @@
   --container-max: 1140px;
   --container-pad: clamp(1rem, 4vw, 2rem);
   --section-pad-y: clamp(3.5rem, 7vw, 6rem);
-  --header-height: 72px;
+  --header-height: 80px;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -632,10 +632,12 @@ section[id] {
 
 .brand__logo {
   width: auto;
-  height: 48px;
+  height: 58px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  filter:
+    drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 10px rgba(255, 212, 38, 0.22));
 }
 
 .brand__text {
@@ -941,14 +943,40 @@ section[id] {
 }
 
 .hero__logo-wrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
   margin-top: var(--space-4);
 }
 
+.hero__logo-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -14% -12%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 212, 38, 0.3) 0%,
+    rgba(255, 149, 0, 0.12) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero__logo {
-  width: clamp(185px, 24vw, 305px);
+  position: relative;
+  z-index: 1;
+  width: clamp(222px, 28.8vw, 366px);
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.52));
+  transition: transform var(--transition-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__logo:hover {
+    transform: scale(1.025);
+  }
 }
 
 .hero__visual-footer {
@@ -1023,21 +1051,29 @@ section[id] {
 /* Marcas e pilhas de mídia em Pág. 2, Pág. 3 e demais seções */
 .section-brand-logo {
   width: auto;
-  height: clamp(74px, 8vw, 100px);
+  height: clamp(89px, 9.6vw, 120px);
   object-fit: contain;
-  filter: drop-shadow(0 6px 14px rgba(13, 34, 89, 0.14));
+  filter: drop-shadow(0 10px 22px rgba(20, 28, 58, 0.2));
 }
 
 .section-brand-logo--history {
-  height: clamp(82px, 9vw, 112px);
+  height: clamp(98px, 10.8vw, 134px);
 }
 
 .section-brand-mark {
   display: block;
   width: auto;
-  height: 58px;
+  height: 70px;
   object-fit: contain;
   margin-bottom: var(--space-3);
+  filter: drop-shadow(0 6px 16px rgba(20, 28, 58, 0.18));
+}
+
+#open-bar .section-brand-mark,
+#ingressos .section-brand-mark {
+  filter:
+    drop-shadow(0 8px 20px rgba(0, 0, 0, 0.48))
+    drop-shadow(0 0 16px rgba(255, 212, 38, 0.22));
 }
 
 .section-brand-mark--center {
@@ -1548,10 +1584,12 @@ section[id] {
 }
 
 .festival-poster__logo {
-  width: 112px;
+  width: 134px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.4));
+  filter:
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 18px rgba(255, 212, 38, 0.24));
 }
 
 .festival-poster__logo--right {
@@ -1565,7 +1603,7 @@ section[id] {
 .festival-poster__title {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.15rem, 6vw, 3.85rem);
+  font-size: clamp(1.85rem, 4.15vw, 3.85rem);
   line-height: 1.02;
   letter-spacing: 0.02em;
   background: var(--hero-title-gradient);
@@ -1927,10 +1965,13 @@ section[id] {
    COMUNICADO IMPORTANTE (18+)
 ============================================================================ */
 .important-notice {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-6);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'seal logo'
+    'content content';
+  align-items: center;
+  gap: var(--space-5) var(--space-4);
   padding: clamp(1.75rem, 5vw, 3.25rem);
   background: linear-gradient(160deg, #160c13 0%, #0d101b 100%);
   border: 2px solid var(--color-frevo-red);
@@ -1939,6 +1980,7 @@ section[id] {
 }
 
 .important-notice__seal {
+  grid-area: seal;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -1956,13 +1998,9 @@ section[id] {
   line-height: 1;
 }
 
-.important-notice__header-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+.important-notice__content {
+  grid-area: content;
+  min-width: 0;
 }
 
 .important-notice__title {
@@ -1970,14 +2008,20 @@ section[id] {
   font-weight: 800;
   font-size: clamp(1.45rem, 3vw, 2.1rem);
   color: #fff2f4;
-  margin-bottom: 0;
+  margin-bottom: var(--space-3);
 }
 
 .important-notice__logo {
+  grid-area: logo;
+  justify-self: end;
+  align-self: center;
   width: auto;
-  height: 52px;
+  height: clamp(68px, 18vw, 88px);
   object-fit: contain;
   flex-shrink: 0;
+  filter:
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.48))
+    drop-shadow(0 0 12px rgba(255, 212, 38, 0.2));
 }
 
 .important-notice__headline {
@@ -2115,10 +2159,12 @@ section[id] {
 }
 
 .site-footer__logo-img {
-  height: 112px;
+  height: 134px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+  filter:
+    drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 18px rgba(255, 212, 38, 0.2));
 }
 
 .logo-placeholder {
@@ -2448,6 +2494,7 @@ section[id] {
 
   .btn,
   .hero__frame,
+  .hero__logo,
   .pub-photo-card img,
   .gallery-btn,
   .gallery-card-btn,
@@ -2465,7 +2512,7 @@ section[id] {
 ============================================================================ */
 @media (max-width: 399px) {
   .brand__logo {
-    height: 40px;
+    height: 48px;
   }
 
   .brand__title {
@@ -2565,7 +2612,7 @@ section[id] {
 @media (min-width: 768px) {
   .festival-poster__masthead {
     display: grid;
-    grid-template-columns: minmax(90px, 145px) minmax(0, 1fr) minmax(90px, 145px);
+    grid-template-columns: minmax(108px, 168px) minmax(0, 1fr) minmax(108px, 168px);
     align-items: center;
     gap: var(--space-4);
     margin-bottom: var(--space-5);
@@ -2573,7 +2620,7 @@ section[id] {
 
   .festival-poster__logo {
     width: 100%;
-    max-width: 136px;
+    max-width: 164px;
     justify-self: center;
   }
 
@@ -2682,9 +2729,15 @@ section[id] {
   }
 
   .important-notice {
-    flex-direction: row;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'seal content logo';
     align-items: center;
     gap: var(--space-8);
+  }
+
+  .important-notice__logo {
+    align-self: start;
+    height: 92px;
   }
 }
 
