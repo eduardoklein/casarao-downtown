@@ -1410,6 +1410,18 @@ section[id] {
   }
 }
 
+.gallery-video-frame {
+  aspect-ratio: 16 / 9;
+  background: #05070d;
+}
+
+.gallery-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ============================================================================
    MAPA GOOGLE MAPS
 ============================================================================ */

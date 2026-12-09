@@ -571,24 +571,21 @@
           </div>
 
           <div class="casarao-gallery" id="casarao-gallery" tabindex="0" aria-label="Galeria de espaços do Casarão Downtown">
-            <!-- IMAGEM 1 (DESTAQUE): fachada real da Casa dos Leões -->
+            <!-- VIDEO 1 (DESTAQUE): vídeo aéreo de drone do Mirante São Francisco / Casa dos Leões -->
             <div class="casarao-gallery__item casarao-gallery__item--featured">
-              <button
-                type="button"
-                class="gallery-card-btn media-frame media-frame--16x10"
-                data-lightbox-src="assets/casarao-fachada.jpg"
-                data-lightbox-alt="Fachada histórica da Casa dos Leões na Rua São Francisco, 141 em Olinda"
-                aria-label="Ampliar foto: Fachada histórica da Casa dos Leões"
-              >
-                <img
-                  src="assets/casarao-fachada.jpg"
-                  alt="Fachada histórica da Casa dos Leões na Rua São Francisco, 141 em Olinda"
-                  width="875"
-                  height="546"
-                  loading="lazy"
-                  decoding="async"
+              <div class="media-frame gallery-video-frame">
+                <video
+                  class="gallery-video-player"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/casarao-drone-poster.jpg"
+                  aria-label="Vídeo aéreo de drone do Mirante São Francisco (Casa dos Leões) no Sítio Histórico de Olinda"
                 >
-              </button>
+                  <source src="assets/casarao-drone.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
+              </div>
             </div>
 
             <!-- IMAGEM 2: vista aérea real do Mirante São Francisco -->
