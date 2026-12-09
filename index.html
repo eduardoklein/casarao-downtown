@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casarão Downtown – Day Use Premium no Carnaval de Olinda</title>
+  <meta name="description" content="Casarão Downtown no Mirante São Francisco: Day Use Premium no Carnaval de Olinda com Full Open Bar, shows ao vivo, conforto e segurança. Evento exclusivo 18+.">
+  <meta name="theme-color" content="#0D2259">
+
+  <!-- Open Graph / WhatsApp / Instagram -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Casarão Downtown – Day Use Premium no Carnaval de Olinda">
+  <meta property="og:description" content="Day Use Premium no Mirante São Francisco (Casa dos Leões), a 200 metros da folia. Full Open Bar, shows ao vivo, conforto e segurança. Evento 18+.">
+  <!-- IMAGEM OG: atualizar para o domínio definitivo quando publicado -->
+  <meta property="og:image" content="https://eduardoklein.github.io/casarao-downtown/assets/og-casarao-downtown.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Casarão Downtown – Day Use Premium no Carnaval de Olinda">
+  <!-- LINK CANONICO: atualizar para o domínio definitivo quando publicado -->
+  <meta property="og:url" content="https://eduardoklein.github.io/casarao-downtown/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Casarão Downtown – Day Use Premium no Carnaval de Olinda">
+  <meta name="twitter:description" content="Day Use Premium no Mirante São Francisco em Olinda com Full Open Bar e shows ao vivo. Evento 18+.">
+  <meta name="twitter:image" content="https://eduardoklein.github.io/casarao-downtown/assets/og-casarao-downtown.jpg">
+
+  <!-- Favicon e ícone de atalho com o logotipo oficial -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Fontes Google: Fraunces (display editorial/estandarte) + Plus Jakarta Sans (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- =========================================================================
+       MODAL DE CONFIRMAÇÃO DE IDADE (18+)
+       Exibido automaticamente na entrada se ainda não confirmado na sessão
+  ========================================================================== -->
+  <div class="age-modal" id="age-modal" role="dialog" aria-modal="true" aria-labelledby="age-modal-title" hidden>
+    <div class="age-modal__backdrop"></div>
+    <div class="age-modal__dialog">
+      <div class="frevo-ribbon frevo-ribbon--thin" aria-hidden="true"></div>
+
+      <div class="age-modal__body" id="age-modal-question">
+        <div class="age-badge age-badge--large" aria-hidden="true">18+</div>
+        <p class="age-modal__brand">Casarão Downtown • Carnaval de Olinda</p>
+        <h2 class="age-modal__title" id="age-modal-title">Você tem 18 anos ou mais?</h2>
+        <p class="age-modal__subtitle">Evento exclusivo para maiores de 18 anos com serviço de Open Bar.</p>
+
+        <div class="age-modal__actions">
+          <button type="button" class="btn btn--primary btn--lg" id="age-confirm-yes">Sim</button>
+          <button type="button" class="btn btn--secondary btn--lg" id="age-confirm-no">Não</button>
+        </div>
+      </div>
+
+      <div class="age-modal__body" id="age-modal-denied" hidden>
+        <div class="age-badge age-badge--large age-badge--alert" aria-hidden="true">18+</div>
+        <h2 class="age-modal__title">Acesso restrito a maiores de 18 anos</h2>
+        <p class="age-modal__subtitle">
+          O Casarão Downtown é um evento exclusivo para adultos. Não é permitida a entrada de menores de idade.
+        </p>
+        <div class="age-modal__actions">
+          <button type="button" class="btn btn--secondary" id="age-retry">Voltar e confirmar novamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MENU FIXO NO TOPO
+  ========================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="frevo-ribbon" aria-hidden="true"></div>
+    <div class="container site-header__inner">
+      <a href="#topo" class="brand" aria-label="Casarão Downtown – Início">
+        <!-- IMAGEM/LOGO HEADER: logo oficial do Casarão Downtown -->
+        <img
+          src="assets/logo-casarao-downtown.png"
+          alt="Logo Casarão Downtown"
+          class="brand__logo"
+          width="1024"
+          height="898"
+        >
+        <span class="brand__text">
+          <span class="brand__title" translate="no">Casarão Downtown</span>
+          <span class="brand__tag">Olinda • 18+</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul class="site-nav__list">
+          <li><a href="#historia" class="site-nav__link">História</a></li>
+          <li><a href="#day-use" class="site-nav__link">Day Use</a></li>
+          <li><a href="#lineup" class="site-nav__link">Line-up</a></li>
+          <li><a href="#casarao" class="site-nav__link">O Casarão</a></li>
+          <li><a href="#localizacao" class="site-nav__link">Localização</a></li>
+          <li><a href="#estrutura" class="site-nav__link">Estrutura</a></li>
+          <li><a href="#open-bar" class="site-nav__link">Open Bar</a></li>
+          <li><a href="#comunicado" class="site-nav__link">18+</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <a href="#ingressos" class="btn btn--primary btn--sm header-cta">Ingressos</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer mobile -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Menu mobile">
+        <ul class="mobile-drawer__list">
+          <li><a href="#historia" class="mobile-drawer__link">30 Anos de História</a></li>
+          <li><a href="#day-use" class="mobile-drawer__link">Day Use Premium</a></li>
+          <li><a href="#lineup" class="mobile-drawer__link">Line-up 2027</a></li>
+          <li><a href="#casarao" class="mobile-drawer__link">Mirante São Francisco</a></li>
+          <li><a href="#localizacao" class="mobile-drawer__link">Localização (200m)</a></li>
+          <li><a href="#estrutura" class="mobile-drawer__link">O Day Use Oferece</a></li>
+          <li><a href="#open-bar" class="mobile-drawer__link">Open Bar &amp; Alimentação</a></li>
+          <li><a href="#comunicado" class="mobile-drawer__link">Comunicado 18+</a></li>
+        </ul>
+        <div class="mobile-drawer__cta">
+          <a href="#ingressos" class="btn btn--primary btn--block">Garanta seu ingresso</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- =======================================================================
+         0. HERO (TOPO)
+    ======================================================================== -->
+    <section class="hero" id="topo">
+      <div class="hero__ambient" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__badges" data-reveal>
+              <span class="age-badge" aria-label="Evento exclusivo para maiores de 18 anos">18+</span>
+              <span class="hero__eyebrow"><span translate="no">Downtown Pub</span> apresenta • Sítio Histórico de Olinda</span>
+            </div>
+
+            <h1 class="hero__title" data-reveal>
+              <span class="hero__title-main" translate="no">CASARÃO DOWNTOWN</span>
+              <span class="hero__title-sep">–</span>
+              <span class="hero__title-sub">Day Use Premium no Carnaval de Olinda</span>
+            </h1>
+
+            <div class="hero__actions" data-reveal>
+              <!-- LINK: manter #ingressos para rolar até o bloco final, ou substituir pela URL oficial de venda -->
+              <a href="#ingressos" class="btn btn--primary btn--lg hero__cta">
+                Garanta seu ingresso
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__visual" data-reveal>
+            <!-- IMAGEM: foto real nítida da fachada da Casa dos Leões em Olinda -->
+            <figure class="hero__frame">
+              <img
+                src="assets/casarao-fachada.jpg"
+                alt="Fachada da Casa dos Leões na Rua de São Francisco, 141 em Olinda, sede do Casarão Downtown"
+                width="875"
+                height="546"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ornamento geométrico de estandarte na base do Hero -->
+      <div class="estandarte-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- =======================================================================
+         1. DOWNTOWN: 30 ANOS DE HISTÓRIA
+    ======================================================================== -->
+    <section class="section section--surface" id="historia">
+      <div class="container">
+        <div class="split-grid split-grid--history">
+          <div class="split-grid__content" data-reveal>
+            <div class="milestone-lockup" aria-label="30 anos desde 1997">
+              <div class="milestone-lockup__item">
+                <span class="milestone-lockup__number">30 ANOS</span>
+                <span class="milestone-lockup__label">de música e entretenimento</span>
+              </div>
+              <div class="milestone-lockup__divider" aria-hidden="true"></div>
+              <div class="milestone-lockup__item">
+                <span class="milestone-lockup__number milestone-lockup__number--year">1997</span>
+                <span class="milestone-lockup__label">Janeiro • Recife</span>
+              </div>
+            </div>
+
+            <h2 class="section__title">DOWNTOWN: 30 ANOS DE HISTÓRIA</h2>
+
+            <div class="prose">
+              <p>
+                Inaugurado em janeiro de 1997, o <strong>Downtown Pub</strong> conquistou rapidamente seu espaço, tornando-se referência em diversão, música ao vivo e experiências inesquecíveis.
+              </p>
+              <p>
+                Fiel ao seu estilo, atravessou gerações, acompanhou transformações e reinventou-se sem jamais perder sua personalidade. Hoje, com <strong>três décadas de história</strong>, continua sendo uma das marcas mais respeitadas do segmento de entretenimento recifense.
+              </p>
+            </div>
+          </div>
+
+          <div class="split-grid__media" data-reveal>
+            <!-- VIDEO: vídeo oficial de apresentação do Casarão Downtown -->
+            <div class="video-card">
+              <video
+                class="video-card__player"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/video-poster.jpg"
+                aria-label="Vídeo de apresentação do Casarão Downtown no Carnaval de Olinda"
+              >
+                <source src="assets/video-casarao.mp4" type="video/mp4">
+                Seu navegador não suporta a reprodução de vídeo.
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. UM DAY USE PREMIUM VAI INVADIR OLINDA!
+    ======================================================================== -->
+    <section class="section section--deep section--ornament-frevo" id="day-use">
+      <div class="container">
+        <div class="split-grid split-grid--reverse">
+          <div class="split-grid__content" data-reveal>
+            <div class="section-tag">
+              <span class="section-tag__dot section-tag__dot--yellow" aria-hidden="true"></span>
+              <span class="section-tag__dot section-tag__dot--red" aria-hidden="true"></span>
+              <span class="section-tag__dot section-tag__dot--green" aria-hidden="true"></span>
+              <span class="section-tag__dot section-tag__dot--blue" aria-hidden="true"></span>
+              <span>Experiência Exclusiva</span>
+            </div>
+
+            <h2 class="section__title">UM DAY USE PREMIUM VAI INVADIR OLINDA!</h2>
+
+            <div class="prose prose--lead">
+              <p>
+                Neste Carnaval, o Downtown vem com tudo! Além do tradicional <strong>Camarote Galo Downtown</strong>, no Galo da Madrugada, lança um <strong>Day Use Premium</strong> voltado para um público adulto e exigente, que busca exclusividade e experiências diferenciadas.
+              </p>
+              <p>
+                Um espaço especial, com <strong>OPEN BAR completo</strong>, <strong>shows ao vivo</strong> e uma estrutura cuidadosamente planejada para que os foliões aproveitem a festa com muita animação, conforto, segurança e tranquilidade.
+              </p>
+            </div>
+          </div>
+
+          <div class="split-grid__media" data-reveal>
+            <!-- IMAGEM: arte oficial de campanha Casarão Downtown chega a Olinda -->
+            <figure class="media-frame media-frame--4x5">
+              <img
+                src="assets/day-use-campanha.jpg"
+                alt="Casarão Downtown chega a Olinda – vista do projeto do Casarão no Mirante São Francisco"
+                width="1122"
+                height="1402"
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="estandarte-divider" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         LINE-UP 2027 (LAYOUT DE FESTIVAL)
+    ======================================================================== -->
+    <section class="section lineup-section" id="lineup">
+      <div class="container">
+        <div class="festival-poster" data-reveal>
+          <header class="festival-poster__header">
+            <div class="section-tag">
+              <span class="section-tag__dot section-tag__dot--yellow" aria-hidden="true"></span>
+              <span class="section-tag__dot section-tag__dot--red" aria-hidden="true"></span>
+              <span class="section-tag__dot section-tag__dot--green" aria-hidden="true"></span>
+              <span class="section-tag__dot section-tag__dot--blue" aria-hidden="true"></span>
+              <span>Programação Oficial • Carnaval de Olinda</span>
+            </div>
+
+            <h2 class="festival-poster__title">LINE-UP 2027</h2>
+            <p class="festival-poster__dates">06 a 09 de fevereiro de 2027 • 9h às 17h</p>
+
+            <div class="lineup-filters" role="group" aria-label="Filtrar programação por dia">
+              <button type="button" class="lineup-filter-btn" data-lineup-filter="all" aria-pressed="true">Todos os dias</button>
+              <button type="button" class="lineup-filter-btn" data-lineup-filter="sabado" aria-pressed="false">06/FEV · Sáb</button>
+              <button type="button" class="lineup-filter-btn" data-lineup-filter="domingo" aria-pressed="false">07/FEV · Dom</button>
+              <button type="button" class="lineup-filter-btn" data-lineup-filter="segunda" aria-pressed="false">08/FEV · Seg</button>
+              <button type="button" class="lineup-filter-btn" data-lineup-filter="terca" aria-pressed="false">09/FEV · Ter</button>
+            </div>
+          </header>
+
+          <div class="lineup-grid" id="lineup-grid">
+            <article class="lineup-day lineup-day--sabado" data-day="sabado">
+              <div class="lineup-day__header">
+                <span class="lineup-day__date">06/FEV</span>
+                <h3 class="lineup-day__name">SÁBADO</h3>
+              </div>
+              <ol class="lineup-slots">
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">10h às 12h</time>
+                  <span class="lineup-slot__artist">WAGNER GUINÉ</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">12h30 às 14h30</time>
+                  <span class="lineup-slot__artist">QUARENTA +</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">15h às 17h</time>
+                  <span class="lineup-slot__artist">D’BRECK</span>
+                </li>
+              </ol>
+            </article>
+
+            <article class="lineup-day lineup-day--domingo" data-day="domingo">
+              <div class="lineup-day__header">
+                <span class="lineup-day__date">07/FEV</span>
+                <h3 class="lineup-day__name">DOMINGO</h3>
+              </div>
+              <ol class="lineup-slots">
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">10h às 12h</time>
+                  <span class="lineup-slot__artist">FAROFA S/A</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">12h30 às 14h30</time>
+                  <span class="lineup-slot__artist">BLOQUINHO ANABELA</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">15h às 17h</time>
+                  <span class="lineup-slot__artist">BATUKETU</span>
+                </li>
+              </ol>
+            </article>
+
+            <article class="lineup-day lineup-day--segunda" data-day="segunda">
+              <div class="lineup-day__header">
+                <span class="lineup-day__date">08/FEV</span>
+                <h3 class="lineup-day__name">SEGUNDA</h3>
+              </div>
+              <ol class="lineup-slots">
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">10h às 12h</time>
+                  <span class="lineup-slot__artist">DE CARA COM O SAMBA</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">12h30 às 14h30</time>
+                  <span class="lineup-slot__artist">ED CARLOS</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">15h às 17h</time>
+                  <span class="lineup-slot__artist">SAMBÃO DO ZÉ PRETINHO</span>
+                </li>
+              </ol>
+            </article>
+
+            <article class="lineup-day lineup-day--terca" data-day="terca">
+              <div class="lineup-day__header">
+                <span class="lineup-day__date">09/FEV</span>
+                <h3 class="lineup-day__name">TERÇA</h3>
+              </div>
+              <ol class="lineup-slots">
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">10h às 12h</time>
+                  <span class="lineup-slot__artist">MARQUINHO BALADA</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">12h30 às 14h30</time>
+                  <span class="lineup-slot__artist">FARINGES DA PAIXÃO</span>
+                </li>
+                <li class="lineup-slot">
+                  <time class="lineup-slot__time">15h às 17h</time>
+                  <span class="lineup-slot__artist">ESCOLA DE SAMBA PRETO VELHO</span>
+                </li>
+              </ol>
+            </article>
+          </div>
+
+          <div class="lineup-extra">
+            <span class="lineup-extra__label">E mais no comando da pista:</span>
+            <span class="lineup-extra__artist">DJ SAPO</span>
+          </div>
+
+          <footer class="festival-poster__footer">
+            <div class="festival-poster__meta">
+              <strong>FULL OPEN BAR PREMIUM</strong>
+              <span>Ingressos sem taxa • evenyx.com</span>
+            </div>
+            <a href="#ingressos" class="btn btn--primary">
+              Garanta seu ingresso
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <div class="estandarte-divider" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         3. CASARÃO DOWNTOWN MIRANTE SÃO FRANCISCO: CHARME E TRADIÇÃO
+    ======================================================================== -->
+    <section class="section section--surface" id="casarao">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section__title">CASARÃO DOWNTOWN MIRANTE SÃO FRANCISCO: CHARME E TRADIÇÃO</h2>
+          <div class="prose prose--wide">
+            <p>
+              O <strong>Mirante São Francisco</strong>, também conhecido como <strong>Casa dos Leões</strong>, está localizado na Rua São Francisco, próximo ao Hotel Sete Colinas. Foi nesse cenário que escolhemos instalar o Casarão Downtown: um Day Use Premium em uma casa centenária, charmosa e repleta de histórias, que a transformaram, inclusive, em um dos pontos turísticos de Olinda.
+            </p>
+            <p>
+              Um espaço com inúmeras vantagens, que promete mudar a maneira de curtir o Carnaval no <strong>Sítio Histórico de Olinda</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Galeria de fotos do casarão (Mosaico no desktop / Carrossel com controles no mobile) -->
+        <div class="gallery-wrapper" data-reveal>
+          <div class="gallery-controls" aria-label="Controles da galeria">
+            <button type="button" class="gallery-btn" id="gallery-prev" aria-label="Foto anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <div class="gallery-dots" id="gallery-dots" aria-hidden="true"></div>
+            <button type="button" class="gallery-btn" id="gallery-next" aria-label="Próxima foto">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="casarao-gallery" id="casarao-gallery" tabindex="0" aria-label="Galeria de espaços do Casarão Downtown">
+            <!-- IMAGEM 1 (DESTAQUE): fachada real da Casa dos Leões -->
+            <div class="casarao-gallery__item casarao-gallery__item--featured">
+              <button
+                type="button"
+                class="gallery-card-btn media-frame media-frame--16x10"
+                data-lightbox-src="assets/casarao-fachada.jpg"
+                data-lightbox-alt="Fachada histórica da Casa dos Leões na Rua São Francisco, 141 em Olinda"
+                aria-label="Ampliar foto: Fachada histórica da Casa dos Leões"
+              >
+                <img
+                  src="assets/casarao-fachada.jpg"
+                  alt="Fachada histórica da Casa dos Leões na Rua São Francisco, 141 em Olinda"
+                  width="875"
+                  height="546"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </div>
+
+            <!-- IMAGEM 2: vista aérea real do Mirante São Francisco -->
+            <div class="casarao-gallery__item">
+              <button
+                type="button"
+                class="gallery-card-btn media-frame media-frame--4x3"
+                data-lightbox-src="assets/casarao-mirante.jpg"
+                data-lightbox-alt="Vista aérea do Mirante São Francisco e área arborizada do casarão em Olinda"
+                aria-label="Ampliar foto: Vista aérea do Mirante São Francisco"
+              >
+                <img
+                  src="assets/casarao-mirante.jpg"
+                  alt="Vista aérea do Mirante São Francisco e área arborizada do casarão em Olinda"
+                  width="786"
+                  height="470"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </div>
+
+            <!-- IMAGEM 3: projeto 3D frontal com mirante e área externa -->
+            <div class="casarao-gallery__item">
+              <button
+                type="button"
+                class="gallery-card-btn media-frame media-frame--4x3"
+                data-lightbox-src="assets/casarao-projeto-frente.jpg"
+                data-lightbox-alt="Projeto 3D da fachada e mirante superior do Casarão Downtown"
+                aria-label="Ampliar foto: Projeto 3D da fachada e mirante"
+              >
+                <img
+                  src="assets/casarao-projeto-frente.jpg"
+                  alt="Projeto 3D da fachada e mirante superior do Casarão Downtown"
+                  width="600"
+                  height="468"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </div>
+
+            <!-- IMAGEM 4: projeto 3D panorâmico com portal e área de eventos -->
+            <div class="casarao-gallery__item">
+              <button
+                type="button"
+                class="gallery-card-btn media-frame media-frame--4x3"
+                data-lightbox-src="assets/casarao-projeto-geral.jpg"
+                data-lightbox-alt="Visão geral do projeto 3D do Casarão Downtown com área externa, portal e tendas"
+                aria-label="Ampliar foto: Visão geral do projeto 3D"
+              >
+                <img
+                  src="assets/casarao-projeto-geral.jpg"
+                  alt="Visão geral do projeto 3D do Casarão Downtown com área externa, portal e tendas"
+                  width="875"
+                  height="441"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </div>
+
+            <!-- IMAGEM 5: projeto 3D da área de convivência e fundos -->
+            <div class="casarao-gallery__item">
+              <button
+                type="button"
+                class="gallery-card-btn media-frame media-frame--4x3"
+                data-lightbox-src="assets/casarao-projeto-fundos.jpg"
+                data-lightbox-alt="Projeto 3D da área de convivência, palco e tenda nos fundos do Casarão Downtown"
+                aria-label="Ampliar foto: Área de convivência e fundos do Casarão"
+              >
+                <img
+                  src="assets/casarao-projeto-fundos.jpg"
+                  alt="Projeto 3D da área de convivência, palco e tenda nos fundos do Casarão Downtown"
+                  width="406"
+                  height="226"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. LONGE DA MULTIDÃO, AO LADO DA FOLIA
+    ======================================================================== -->
+    <section class="section section--deep" id="localizacao">
+      <div class="container">
+        <div class="split-grid split-grid--location">
+          <div class="split-grid__content" data-reveal>
+            <div class="distance-card">
+              <span class="distance-card__value">200 metros</span>
+              <span class="distance-card__caption">do início das ruas do Bonfim e Prudente de Morais</span>
+            </div>
+
+            <h2 class="section__title">LONGE DA MULTIDÃO, AO LADO DA FOLIA</h2>
+
+            <div class="prose">
+              <p>
+                Com localização estratégica e privilegiada, o Casarão Downtown oferece uma alternativa às grandes aglomerações, facilitando tanto a chegada quanto a saída, além de proporcionar fácil acesso aos principais polos do Carnaval.
+              </p>
+              <p>
+                A apenas <strong>200 metros</strong> do início das ruas do Bonfim e Prudente de Morais, está próximo dos principais focos de animação do Sítio Histórico, mas distante o suficiente para garantir conforto, exclusividade, segurança e mobilidade aos foliões mais exigentes.
+              </p>
+            </div>
+          </div>
+
+          <div class="split-grid__media" data-reveal>
+            <div class="map-card">
+              <div class="map-card__frame">
+                <iframe
+                  title="Mapa da Rua de São Francisco, 141, Olinda - Casarão Downtown"
+                  src="https://www.google.com/maps?q=Rua+de+S%C3%A3o+Francisco,+141,+Carmo,+Olinda,+PE,+Brasil&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="map-card__footer">
+                <span class="map-card__address">Rua de São Francisco, 141 • Carmo, Olinda – PE</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Rua+de+S%C3%A3o+Francisco,+141,+Carmo,+Olinda,+PE,+Brasil"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="map-card__link"
+                >
+                  Abrir no Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="estandarte-divider" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         5. O DAY USE OFERECE:
+    ======================================================================== -->
+    <section class="section section--surface" id="estrutura">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <h2 class="section__title">O DAY USE OFERECE:</h2>
+        </div>
+
+        <ul class="amenities-grid" data-reveal>
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 22h8"></path>
+                <path d="M12 11v11"></path>
+                <path d="m19 3-7 8-7-8Z"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Open Bar Premium</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Praça de Alimentação (paga)</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Shows ao vivo</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <path d="M12 6v12"></path>
+                <path d="M9 10h6"></path>
+                <path d="M9 14h6"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Banheiros químicos</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path>
+                <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"></path>
+                <path d="M5 18v2"></path>
+                <path d="M19 18v2"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Espaços de descanso</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"></path>
+                <path d="M5 10c0-3.9 3.1-7 7-7s7 3.1 7 7H5Z"></path>
+                <path d="M4 21h16"></path>
+                <path d="M8 21v-3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Lounge</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M12 9v6"></path>
+                <path d="M9 12h6"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Posto médico</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Segurança privada</span>
+          </li>
+
+          <li class="amenity-card">
+            <span class="amenity-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+            </span>
+            <span class="amenity-card__title">Bombeiro civil</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. OPEN BAR
+    ======================================================================== -->
+    <section class="section section--deep" id="open-bar">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <h2 class="section__title">OPEN BAR:</h2>
+        </div>
+
+        <div class="bar-menu-stack">
+          <div class="bar-menu-card" data-reveal>
+            <div class="bar-menu-card__header">
+              <span class="bar-menu-card__ornament" aria-hidden="true"></span>
+              <span class="bar-menu-card__kicker">Carta de Bebidas</span>
+              <span class="bar-menu-card__ornament" aria-hidden="true"></span>
+            </div>
+
+            <p class="bar-menu-card__lead">
+              <strong>Full Open Bar</strong>, com cerveja, whisky Chivas 12 anos, vodka Absolut, gin Beefeater, Pitu Gold, drinks, caipirinhas, espumante, Aperol Spritz, refrigerantes e água.
+            </p>
+
+            <ul class="bar-menu-list" aria-label="Bebidas do Open Bar">
+              <li class="bar-menu-list__item"><span>Cerveja</span></li>
+              <li class="bar-menu-list__item"><span>Whisky Chivas 12 anos</span></li>
+              <li class="bar-menu-list__item"><span>Vodka Absolut</span></li>
+              <li class="bar-menu-list__item"><span>Gin Beefeater</span></li>
+              <li class="bar-menu-list__item"><span>Pitu Gold</span></li>
+              <li class="bar-menu-list__item"><span>Drinks</span></li>
+              <li class="bar-menu-list__item"><span>Caipirinhas</span></li>
+              <li class="bar-menu-list__item"><span>Espumante</span></li>
+              <li class="bar-menu-list__item"><span>Aperol Spritz</span></li>
+              <li class="bar-menu-list__item"><span>Refrigerantes</span></li>
+              <li class="bar-menu-list__item"><span>Água</span></li>
+            </ul>
+          </div>
+
+          <!-- Aviso bem visível sobre a alimentação -->
+          <div class="food-notice" role="note" aria-label="Aviso sobre Praça de Alimentação" data-reveal>
+            <div class="food-notice__badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              Praça de Alimentação à parte
+            </div>
+            <p class="food-notice__text">
+              Praça de Alimentação completa, com opções de lanches rápidos, práticos e saborosos. <strong>Importante: a alimentação não está incluída no Open Bar e será comercializada à parte, com opções de qualidade para todos os gostos.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. COMUNICADO IMPORTANTE (18+)
+    ======================================================================== -->
+    <section class="section section--surface" id="comunicado">
+      <div class="container">
+        <div class="important-notice" data-reveal>
+          <div class="important-notice__seal" aria-hidden="true">18+</div>
+          <div class="important-notice__content">
+            <h2 class="important-notice__title">COMUNICADO IMPORTANTE</h2>
+            <p class="important-notice__headline">EVENTO EXCLUSIVO PARA MAIORES DE 18 ANOS</p>
+            <p class="important-notice__subheadline">PROIBIDA A ENTRADA DE MENORES</p>
+
+            <div class="important-notice__body">
+              <p>
+                O Casarão Downtown é um evento destinado exclusivamente ao público maior de 18 anos. Não será permitida, em nenhuma hipótese, a entrada de menores de idade.
+              </p>
+              <p>
+                É proibida a venda, o fornecimento e o consumo de bebidas alcoólicas por menores de 18 anos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. BLOCO FINAL DE INGRESSOS + RODAPÉ
+    ======================================================================== -->
+    <section class="section section--deep cta-band" id="ingressos">
+      <div class="container cta-band__inner" data-reveal>
+        <div class="cta-band__frevo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <h2 class="cta-band__title">Casarão Downtown • Carnaval de Olinda</h2>
+        <p class="cta-band__subtitle">Mirante São Francisco (Casa dos Leões) • Day Use Premium 18+</p>
+        <!-- LINK: substituir href="#ingressos-placeholder" pelo link oficial da bilheteria -->
+        <a
+          href="#ingressos-placeholder"
+          class="btn btn--primary btn--xl"
+          data-placeholder-link="Venda de ingressos"
+        >
+          Garanta seu ingresso
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frevo-ribbon frevo-ribbon--thin" aria-hidden="true"></div>
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <!-- IMAGEM: logo oficial do Casarão Downtown -->
+        <img
+          src="assets/logo-casarao-downtown.png"
+          alt="Logo Casarão Downtown – Day Use Olinda"
+          class="site-footer__logo-img"
+          width="1024"
+          height="898"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+
+      <nav class="site-footer__links" aria-label="Canais oficiais e ingressos">
+        <a
+          href="https://www.instagram.com/casarao_downtown/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </a>
+
+        <!-- LINK: substituir href="#ingressos-placeholder" pelo link oficial de venda de ingressos -->
+        <a href="#ingressos-placeholder" class="footer-link" data-placeholder-link="Venda de ingressos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+            <path d="M13 5v2"></path>
+            <path d="M13 17v2"></path>
+            <path d="M13 11v2"></path>
+          </svg>
+          Venda de ingressos
+        </a>
+      </nav>
+
+      <p class="site-footer__legal">
+        Beba com moderação. Venda proibida para menores de 18 anos.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox da Galeria -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da galeria" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__content">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Fechar visualização">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Foto anterior">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
+      </button>
+
+      <figure class="lightbox__figure">
+        <img src="" alt="" id="lightbox-img" class="lightbox__img">
+        <figcaption id="lightbox-caption" class="lightbox__caption"></figcaption>
+      </figure>
+
+      <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Próxima foto">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast discreto para links placeholder -->
+  <div class="toast" id="placeholder-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
