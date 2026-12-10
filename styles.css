@@ -239,6 +239,18 @@ section[id] {
   top: var(--space-4);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ============================================================================
    CONTAINER, SEÇÕES E ORNAMENTOS CULTURAIS
 ============================================================================ */
@@ -577,6 +589,22 @@ section[id] {
   margin-bottom: var(--space-2);
 }
 
+.age-modal__logo {
+  height: 72px;
+  width: auto;
+  margin-inline: auto;
+  margin-bottom: var(--space-4);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.age-modal__lead {
+  color: var(--modal-text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  margin-bottom: var(--space-3);
+}
+
 .age-modal__title {
   font-family: var(--font-display);
   font-weight: 800;
@@ -584,6 +612,10 @@ section[id] {
   line-height: 1.2;
   color: var(--modal-text);
   margin-bottom: var(--space-3);
+}
+
+#age-modal-question .age-modal__title {
+  margin-bottom: var(--space-6);
 }
 
 .age-modal__subtitle {
@@ -947,7 +979,7 @@ section[id] {
   position: relative;
   display: inline-flex;
   justify-content: center;
-  margin-top: var(--space-4);
+  margin-top: 0;
 }
 
 .hero__logo-wrap::before {
@@ -967,7 +999,7 @@ section[id] {
 .hero__logo {
   position: relative;
   z-index: 1;
-  width: clamp(222px, 28.8vw, 366px);
+  width: clamp(230px, 34vw, 430px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.52));
@@ -2794,8 +2826,8 @@ section[id] {
   }
 
   .hero__content {
-    align-items: flex-start;
-    text-align: left;
+    align-items: center;
+    text-align: center;
   }
 
   .hero__badges {

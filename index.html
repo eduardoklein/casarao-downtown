@@ -48,25 +48,34 @@
       <div class="frevo-ribbon frevo-ribbon--thin" aria-hidden="true"></div>
 
       <div class="age-modal__body" id="age-modal-question">
-        <div class="age-badge age-badge--large" aria-hidden="true">18+</div>
-        <p class="age-modal__brand">Casarão Downtown • Carnaval de Olinda</p>
-        <h2 class="age-modal__title" id="age-modal-title">Você tem 18 anos ou mais?</h2>
-        <p class="age-modal__subtitle">Evento exclusivo para maiores de 18 anos com serviço de Open Bar.</p>
+        <img
+          src="assets/logo-casarao-downtown.png"
+          alt="Casarão Downtown"
+          class="age-modal__logo"
+          width="1024"
+          height="900"
+        >
+        <p class="age-modal__lead">Evento exclusivo para maiores com Serviço de Open Bar</p>
+        <h2 class="age-modal__title" id="age-modal-title">Você tem mais de 18 anos?</h2>
 
         <div class="age-modal__actions">
-          <button type="button" class="btn btn--primary btn--lg" id="age-confirm-yes">Sim</button>
-          <button type="button" class="btn btn--secondary btn--lg" id="age-confirm-no">Não</button>
+          <button type="button" class="btn btn--primary btn--lg" id="age-confirm-yes">SIM</button>
+          <button type="button" class="btn btn--secondary btn--lg" id="age-confirm-no">NÃO</button>
         </div>
       </div>
 
       <div class="age-modal__body" id="age-modal-denied" hidden>
-        <div class="age-badge age-badge--large age-badge--alert" aria-hidden="true">18+</div>
-        <h2 class="age-modal__title">Acesso restrito a maiores de 18 anos</h2>
-        <p class="age-modal__subtitle">
-          O Casarão Downtown é um evento exclusivo para adultos. Não é permitida a entrada de menores de idade.
-        </p>
+        <img
+          src="assets/logo-casarao-downtown.png"
+          alt="Casarão Downtown"
+          class="age-modal__logo"
+          width="1024"
+          height="900"
+        >
+        <h2 class="age-modal__title">Acesso restrito</h2>
+        <p class="age-modal__subtitle">Evento exclusivo para maiores de 18 anos.</p>
         <div class="age-modal__actions">
-          <button type="button" class="btn btn--secondary" id="age-retry">Voltar e confirmar novamente</button>
+          <button type="button" class="btn btn--secondary" id="age-retry">Voltar</button>
         </div>
       </div>
     </div>
@@ -168,16 +177,10 @@
       <div class="container">
         <div class="hero__grid">
           <div class="hero__content">
-            <div class="hero__badges" data-reveal>
-              <span class="age-badge" aria-label="Evento exclusivo para maiores de 18 anos">18+</span>
-            </div>
-
-            <h1 class="hero__title" data-reveal>
-              <span class="hero__title-main" translate="no">CASARÃO DOWNTOWN</span>
-            </h1>
+            <h1 class="sr-only" translate="no">CASARÃO DOWNTOWN – Day Use Premium no Carnaval de Olinda</h1>
 
             <div class="hero__logo-wrap" data-reveal>
-              <!-- IMAGEM: logomarca oficial abaixo do título principal na Capa -->
+              <!-- IMAGEM: logomarca oficial em destaque na Capa -->
               <img
                 src="assets/logo-casarao-downtown.png"
                 alt="Logomarca oficial do Casarão Downtown – Day Use Olinda Carnaval 2027"
@@ -699,7 +702,6 @@
             <span class="section-tag__dot section-tag__dot--blue" aria-hidden="true"></span>
             <span>Bastidores &amp; Clima do Evento</span>
           </div>
-          <h2 class="section__title">VÍDEOS DO CASARÃO</h2>
         </div>
 
         <div class="videos-wrapper" data-reveal>
@@ -1063,49 +1065,6 @@
     <!-- =======================================================================
          8. BLOCO FINAL DE INGRESSOS + RODAPÉ
     ======================================================================== -->
-    <section class="section section--deep cta-band" id="ingressos">
-      <div class="cta-confetti" aria-hidden="true">
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-        <span class="cta-confetti__piece"></span>
-      </div>
-      <div class="container cta-band__inner" data-reveal>
-        <img
-          src="assets/logo-casarao-downtown.png"
-          alt=""
-          aria-hidden="true"
-          class="section-brand-mark section-brand-mark--center"
-          width="1024"
-          height="900"
-          loading="lazy"
-          decoding="async"
-        >
-        <div class="cta-band__frevo" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-        <h2 class="cta-band__title">Casarão Downtown • Carnaval de Olinda</h2>
-        <p class="cta-band__subtitle">Mirante São Francisco (Casa dos Leões) • Day Use Premium 18+</p>
-        <!-- LINK: substituir href="#ingressos-placeholder" pelo link oficial da bilheteria -->
-        <a
-          href="#ingressos-placeholder"
-          class="btn btn--primary btn--xl"
-          data-placeholder-link="Venda de ingressos"
-        >
-          Garanta seu ingresso
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14"></path>
-            <path d="m12 5 7 7-7 7"></path>
-          </svg>
-        </a>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
