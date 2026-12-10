@@ -34,6 +34,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <!-- Meta Pixel (conjunto de dados 2665317940584142) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2665317940584142');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2665317940584142&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -986,17 +1000,21 @@
           <div class="bar-menu-card" data-reveal>
             <div class="bar-menu-card__header">
               <span class="bar-menu-card__ornament" aria-hidden="true"></span>
-              <span class="bar-menu-card__kicker">Carta de Bebidas</span>
+              <span class="bar-menu-card__kicker">FULL OPEN BAR</span>
               <span class="bar-menu-card__ornament" aria-hidden="true"></span>
             </div>
 
-            <p class="bar-menu-card__lead">
-              <strong>Full Open Bar</strong>, com cerveja, whisky Chivas 12 anos, vodka Absolut, gin Beefeater, Pitu Gold, drinks, caipirinhas, espumante, Aperol Spritz, refrigerantes e água.
-            </p>
+            <div class="bar-menu-logos">
+              <img class="bar-menu-logos__item" src="assets/bebidas/amstel.png" alt="Amstel" width="96" height="96" loading="lazy" decoding="async">
+              <img class="bar-menu-logos__item" src="assets/bebidas/chivas.png" alt="Chivas" width="96" height="96" loading="lazy" decoding="async">
+              <img class="bar-menu-logos__item" src="assets/bebidas/absolut.svg" alt="Absolut" width="96" height="96" loading="lazy" decoding="async">
+              <img class="bar-menu-logos__item" src="assets/bebidas/pitu.png" alt="Pitu" width="96" height="96" loading="lazy" decoding="async">
+              <img class="bar-menu-logos__item" src="assets/bebidas/aperol.svg" alt="Aperol" width="96" height="96" loading="lazy" decoding="async">
+            </div>
 
             <ul class="bar-menu-list" aria-label="Bebidas do Open Bar">
-              <li class="bar-menu-list__item"><span>Cerveja</span></li>
-              <li class="bar-menu-list__item"><span>Whisky Chivas 12 anos</span></li>
+              <li class="bar-menu-list__item"><span>Cerveja Amstel</span></li>
+              <li class="bar-menu-list__item"><span>Whisky Chivas</span></li>
               <li class="bar-menu-list__item"><span>Vodka Absolut</span></li>
               <li class="bar-menu-list__item"><span>Gin Beefeater</span></li>
               <li class="bar-menu-list__item"><span>Pitu Gold</span></li>
@@ -1052,9 +1070,6 @@
             <div class="important-notice__body">
               <p>
                 O Casarão Downtown é um evento destinado exclusivamente ao público adulto. Não será permitida a entrada de menores de idade.
-              </p>
-              <p>
-                É proibida a venda, o fornecimento e o consumo de bebidas alcoólicas por menores de 18 anos.
               </p>
             </div>
           </div>
