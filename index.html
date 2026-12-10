@@ -99,6 +99,7 @@
           <li><a href="#day-use" class="site-nav__link">Day Use</a></li>
           <li><a href="#lineup" class="site-nav__link">Line-up</a></li>
           <li><a href="#casarao" class="site-nav__link">O Casarão</a></li>
+          <li><a href="#videos" class="site-nav__link">Vídeos</a></li>
           <li><a href="#localizacao" class="site-nav__link">Localização</a></li>
           <li><a href="#estrutura" class="site-nav__link">Estrutura</a></li>
           <li><a href="#open-bar" class="site-nav__link">Open Bar</a></li>
@@ -131,6 +132,7 @@
           <li><a href="#day-use" class="mobile-drawer__link">Day Use Premium</a></li>
           <li><a href="#lineup" class="mobile-drawer__link">Line-up 2027</a></li>
           <li><a href="#casarao" class="mobile-drawer__link">Mirante São Francisco</a></li>
+          <li><a href="#videos" class="mobile-drawer__link">Vídeos</a></li>
           <li><a href="#localizacao" class="mobile-drawer__link">Localização (200m)</a></li>
           <li><a href="#estrutura" class="mobile-drawer__link">O Day Use Oferece</a></li>
           <li><a href="#open-bar" class="mobile-drawer__link">Open Bar &amp; Alimentação</a></li>
@@ -671,6 +673,107 @@
         </div>
       </div>
     </section>
+
+    <div class="estandarte-divider" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         GALERIA DE VÍDEOS VERTICAIS (REELS DO CASARÃO)
+    ======================================================================== -->
+    <section class="section videos-section" id="videos">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <img
+            src="assets/logo-casarao-downtown.png"
+            alt=""
+            aria-hidden="true"
+            class="section-brand-mark section-brand-mark--center"
+            width="1024"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="section-tag">
+            <span class="section-tag__dot section-tag__dot--yellow" aria-hidden="true"></span>
+            <span class="section-tag__dot section-tag__dot--red" aria-hidden="true"></span>
+            <span class="section-tag__dot section-tag__dot--green" aria-hidden="true"></span>
+            <span class="section-tag__dot section-tag__dot--blue" aria-hidden="true"></span>
+            <span>Bastidores &amp; Clima do Evento</span>
+          </div>
+          <h2 class="section__title">VÍDEOS DO CASARÃO</h2>
+        </div>
+
+        <div class="videos-wrapper" data-reveal>
+          <div class="gallery-controls videos-controls" aria-label="Controles da galeria de vídeos">
+            <button type="button" class="gallery-btn" id="videos-prev" aria-label="Vídeo anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <div class="gallery-dots" id="videos-dots" aria-hidden="true"></div>
+            <button type="button" class="gallery-btn" id="videos-next" aria-label="Próximo vídeo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="reels-grid" id="videos-carousel" tabindex="0" aria-label="Vídeos verticais do Casarão Downtown">
+            <article class="reel-card reel-card--yellow">
+              <div class="reel-card__media">
+                <!-- VIDEO 1: Carnaval de Olinda no Casarão Downtown -->
+                <video
+                  class="reel-card__player"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/video-reels-olinda-poster.jpg"
+                  aria-label="Vídeo vertical do Carnaval de Olinda e o Casarão Downtown"
+                >
+                  <source src="assets/video-reels-olinda.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
+              </div>
+            </article>
+
+            <article class="reel-card reel-card--red">
+              <div class="reel-card__media">
+                <!-- VIDEO 2: Convite e apresentação no Casarão -->
+                <video
+                  class="reel-card__player"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/video-reels-angelo-poster.jpg"
+                  aria-label="Vídeo vertical de convite e apresentação do Casarão Downtown"
+                >
+                  <source src="assets/video-reels-angelo.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
+              </div>
+            </article>
+
+            <article class="reel-card reel-card--green">
+              <div class="reel-card__media">
+                <!-- VIDEO 3: Vista aérea e bastidores do Mirante São Francisco -->
+                <video
+                  class="reel-card__player"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/video-reels-ronan-poster.jpg"
+                  aria-label="Vídeo vertical de apresentação aérea do Casarão Downtown"
+                >
+                  <source src="assets/video-reels-ronan.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="estandarte-divider" aria-hidden="true"></div>
 
     <!-- =======================================================================
          4. LONGE DA MULTIDÃO, AO LADO DA FOLIA

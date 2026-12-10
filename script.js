@@ -205,25 +205,21 @@ document.documentElement.classList.add('js-ready');
   }
 
   /* --------------------------------------------------------------------------
-     4. GALERIA DO CASARÃO (CARROSSEL MOBILE)
+     4. CARROSSÉIS MOBILE (GALERIA DO CASARÃO E VÍDEOS)
   -------------------------------------------------------------------------- */
-  const gallery = document.getElementById('casarao-gallery');
-  const prevBtn = document.getElementById('gallery-prev');
-  const nextBtn = document.getElementById('gallery-next');
-  const dotsContainer = document.getElementById('gallery-dots');
-
-  if (gallery && prevBtn && nextBtn && dotsContainer) {
-    const slides = Array.from(gallery.children);
+  const initHorizontalCarousel = (track, prevBtn, nextBtn, dotsContainer, itemLabel) => {
+    if (!track || !prevBtn || !nextBtn || !dotsContainer) return;
+    const slides = Array.from(track.children);
 
     slides.forEach((_, index) => {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'gallery-dot' + (index === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', `Ir para foto ${index + 1}`);
+      dot.setAttribute('aria-label', `Ir para ${itemLabel} ${index + 1}`);
       dot.addEventListener('click', () => {
         const targetSlide = slides[index];
         if (targetSlide) {
-          gallery.scrollTo({ left: targetSlide.offsetLeft, behavior: 'smooth' });
+          track.scrollTo({ left: targetSlide.offsetLeft, behavior: 'smooth' });
         }
       });
       dotsContainer.appendChild(dot);
@@ -233,7 +229,7 @@ document.documentElement.classList.add('js-ready');
 
     const updateActiveDot = () => {
       if (slides.length === 0) return;
-      const scrollCenter = gallery.scrollLeft + gallery.clientWidth * 0.35;
+      const scrollCenter = track.scrollLeft + track.clientWidth * 0.35;
       let activeIndex = 0;
       slides.forEach((slide, index) => {
         if (slide.offsetLeft <= scrollCenter) {
@@ -248,13 +244,41 @@ document.documentElement.classList.add('js-ready');
     const scrollBySlide = (direction) => {
       const firstSlide = slides[0];
       const step = firstSlide ? firstSlide.getBoundingClientRect().width + 16 : 280;
-      gallery.scrollBy({ left: direction * step, behavior: 'smooth' });
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
     };
 
     prevBtn.addEventListener('click', () => scrollBySlide(-1));
     nextBtn.addEventListener('click', () => scrollBySlide(1));
-    gallery.addEventListener('scroll', updateActiveDot, { passive: true });
-  }
+    track.addEventListener('scroll', updateActiveDot, { passive: true });
+  };
+
+  initHorizontalCarousel(
+    document.getElementById('casarao-gallery'),
+    document.getElementById('gallery-prev'),
+    document.getElementById('gallery-next'),
+    document.getElementById('gallery-dots'),
+    'foto'
+  );
+
+  initHorizontalCarousel(
+    document.getElementById('videos-carousel'),
+    document.getElementById('videos-prev'),
+    document.getElementById('videos-next'),
+    document.getElementById('videos-dots'),
+    'vídeo'
+  );
+
+  // Auto-pausa entre todos os vídeos da página para evitar áudio duplicado
+  const allVideos = Array.from(document.querySelectorAll('video'));
+  allVideos.forEach((video) => {
+    video.addEventListener('play', () => {
+      allVideos.forEach((other) => {
+        if (other !== video && !other.paused) {
+          other.pause();
+        }
+      });
+    });
+  });
 
   /* --------------------------------------------------------------------------
      5. LIGHTBOX DA GALERIA DO CASARÃO
