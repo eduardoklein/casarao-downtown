@@ -704,6 +704,58 @@ section[id] {
   gap: var(--space-2);
 }
 
+.music-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hero-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.music-toggle[aria-expanded='true'] {
+  background: rgba(255, 212, 38, 0.18);
+  color: var(--color-gold-light);
+}
+
+/* Fica carregado e fechado com visibility: a música continua tocando ao fechar o painel. */
+.music-panel {
+  position: absolute;
+  top: 100%;
+  right: var(--container-pad);
+  width: min(352px, calc(100vw - 2 * var(--container-pad)));
+  margin-top: var(--space-2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms;
+}
+
+.music-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.music-panel iframe {
+  display: block;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-panel {
+    transition: none;
+  }
+}
+
 .header-cta {
   display: none;
 }

@@ -643,3 +643,41 @@ document.documentElement.classList.add('js-ready');
     }
   }
 })();
+
+/* ============================================================================
+   PLAYER DE MÚSICA (SPOTIFY) NO CABEÇALHO
+============================================================================ */
+(() => {
+  'use strict';
+  const toggle = document.getElementById('music-toggle');
+  const panel = document.getElementById('music-panel');
+  if (!toggle || !panel) return;
+
+  const frame = panel.querySelector('iframe');
+  let loaded = false;
+
+  const setOpen = (open) => {
+    if (open && !loaded) {
+      frame.src = frame.dataset.src;
+      loaded = true;
+    }
+    panel.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar player de música' : 'Abrir player de música');
+  };
+
+  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && panel.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (panel.classList.contains('is-open') && !panel.contains(event.target) && !toggle.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+})();
